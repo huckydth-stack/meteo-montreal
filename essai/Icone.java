@@ -1,0 +1,3 @@
+package ca.hucky.meteomtl; import java.awt.image.BufferedImage; import java.io.File; import javax.imageio.ImageIO;
+public class Icone { public static void main(String[] a) throws Exception { Etat e = Film.essaiIcone(); Scene s = new Scene(187, 209, e); ImageIO.write(Film.un(s, 9000, 2), "png", new File(a[0] + "/drawable-nodpi/apercu.png"));
+  int[] p = s.image(3); int c = 108, x0 = 24, y0 = 116, k = 4; BufferedImage i = new BufferedImage(c * k, c * k, 1); for (int y = 0; y < c * k; y++) for (int x = 0; x < c * k; x++) i.setRGB(x, y, p[(y0 + y / k) * s.L2 + x0 + x / k]); ImageIO.write(i, "png", new File(a[0] + "/drawable-nodpi/icone_fond.png")); } }
